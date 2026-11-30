@@ -139,7 +139,7 @@
   sel.addEventListener('change', function () { ban = sel.value; syncUrl(); renderStage(); });
 
   function syncUrl() {
-    $('resultLink').href = 'index.html?board=1&ban=' + ban;
+    $('resultLink').href = 'index.html?board=1&ban=' + ban + (STAGES[stageIdx].key === 'vote' ? '&round=2' : ''); // 대표 책 투표 단계면 칠판 2차 탭으로
     var u = new URL(location.href); u.searchParams.set('ban', ban); u.searchParams.set('step', STAGES[stageIdx].key);
     history.replaceState(null, '', u);
   }
