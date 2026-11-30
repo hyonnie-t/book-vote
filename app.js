@@ -86,6 +86,7 @@ async function postToSheet(payload) {
   if (json.result !== "success") {
     const err = new Error(json.message || "저장 실패");
     err.locked = !!json.locked;
+    if (json.needLogin) { err.locked = true; err.message = TEXT.needLogin; } // 로그인 세션이 없으면 «인터넷 확인» 대신 로그인 안내
     throw err;
   }
   return json;
@@ -103,6 +104,7 @@ async function loadBooks() {
   try {
     const u = CONFIG.SHEET_WEBAPP_URL + "?mode=readingMine&studentId=" + encodeURIComponent(S.sid) + "&name=" + encodeURIComponent(S.name);
     const j = await (await fetch(u)).json();
+    if (j.needLogin) { renderBooks([], []); $("mineMsg").textContent = TEXT.needLogin; return; }
     if (j.result !== "success") throw new Error(j.message || "");
     const seen = {};
     const mine = [];
@@ -199,6 +201,7 @@ function startApp() {
   const p = parseSid(sid);
   if (!p) { $("startErr").textContent = "학번은 숫자 5자리로 써 줘. (예: 20512)"; return; }
   if (!name) { $("startErr").textContent = "이름을 써 줘."; return; }
+  if (p.grade !== 2 && !S.preview) { show("s0"); $("startErr").textContent = TEXT.gradeOnly; return; } // 집계는 2학년만 센다
   $("startErr").textContent = "";
   S.sid = sid; S.name = name; S.grade = p.grade; S.ban = p.ban;
   FocusGuard.start({ key: CONFIG.GAME_NAME + ":" + sid }); // 작성 중 화면 이탈·붙여넣기 기록
