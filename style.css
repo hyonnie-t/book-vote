@@ -111,3 +111,7 @@ input:focus, textarea:focus { outline: 2px solid var(--main); outline-offset: 1p
 .screen.rise { animation: rise .3s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .screen.rise { animation: none; } .bar-fill { transition: none; } }
+/* 2026-11-30 v2 회차 오가기 단추·칠판 회차 탭 */
+.round-jump { display: flex; justify-content: flex-end; margin-bottom: var(--space-3); }
+.round-tabs { margin-bottom: 0; }
+.round-tabs .tab[aria-selected="true"] { background: var(--main-dark); border-color: var(--main-dark); }

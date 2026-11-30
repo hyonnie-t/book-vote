@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>올해의 역사책</title>
 <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="previewBar" class="preview-bar" hidden></div>
@@ -36,6 +36,7 @@
 
   <!-- S1 책 고르기 -->
   <section id="s1" class="screen" hidden>
+    <div class="round-jump"><button type="button" id="goR2a" class="btn"></button></div>
     <div class="card">
       <h2 id="pickQ" class="q"></h2>
       <p id="pickHow" class="how"></p>
@@ -72,11 +73,11 @@
       <h2 id="reasonQ" class="q"></h2>
       <div class="field">
         <label for="q1" id="q1Label"></label>
-        <textarea id="q1" rows="3" maxlength="300" data-draft="q1"></textarea>
+        <textarea id="q1" rows="4" maxlength="500" data-draft="q1"></textarea>
       </div>
       <div class="field">
         <label for="q2" id="q2Label"></label>
-        <textarea id="q2" rows="3" maxlength="300" data-draft="q2"></textarea>
+        <textarea id="q2" rows="4" maxlength="500" data-draft="q2"></textarea>
       </div>
     </div>
     <p id="s2Err" class="err" role="alert"></p>
@@ -91,7 +92,50 @@
     <h2 id="doneHead" class="q"></h2>
     <div class="pin" id="donePin"></div>
     <p id="doneLead" class="how"></p>
-    <button type="button" id="redoBtn" class="btn"></button>
+    <div class="nav">
+      <button type="button" id="redoBtn" class="btn"></button>
+      <button type="button" id="goR2b" class="btn primary"></button>
+    </div>
+  </section>
+
+  <!-- S4 2차: 모둠 대표 책 투표 (2026-11-30 v2) -->
+  <section id="s4" class="screen" hidden>
+    <div class="round-jump"><button type="button" id="backR1" class="btn"></button></div>
+    <div class="card">
+      <div class="eyebrow" id="r2Eyebrow"></div>
+      <h2 id="r2Q" class="q"></h2>
+      <p id="r2How" class="how"></p>
+      <p id="r2Msg" class="how soft" role="status"></p>
+      <div id="r2Group" class="group" hidden>
+        <h3 id="r2ListHead" class="group-head"></h3>
+        <div id="r2List" class="book-grid"></div>
+      </div>
+      <div class="group">
+        <h3 id="r2TypeHead" class="group-head"></h3>
+        <div class="type-row">
+          <input id="r2TypeTitle" maxlength="60" autocomplete="off" aria-label="책 제목" data-no-draft>
+          <input id="r2TypeAuthor" maxlength="40" autocomplete="off" aria-label="지은이" data-no-draft>
+          <button type="button" id="r2TypeUse" class="btn"></button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="q3" id="q3Label"></label>
+        <textarea id="q3" rows="2" maxlength="200" data-no-draft></textarea>
+      </div>
+    </div>
+    <div class="pin" id="r2Pin" hidden></div>
+    <p id="s4Err" class="err" role="alert"></p>
+    <div class="nav">
+      <button type="button" id="r2Submit" class="btn primary"></button>
+    </div>
+  </section>
+
+  <!-- S5 2차 끝 -->
+  <section id="s5" class="screen card done" hidden>
+    <h2 id="r2DoneHead" class="q"></h2>
+    <div class="pin" id="r2DonePin"></div>
+    <p id="r2DoneLead" class="how"></p>
+    <button type="button" id="r2Redo" class="btn"></button>
   </section>
 </main>
 
@@ -105,6 +149,7 @@
       <button type="button" id="boardRefresh" class="btn icon" aria-label="새로 불러오기">↻</button>
     </div>
   </header>
+  <nav id="roundTabs" class="tabs round-tabs" aria-label="회차 고르기"></nav>
   <nav id="banTabs" class="tabs" aria-label="반 고르기"></nav>
   <p id="boardMeta" class="board-meta" role="status"></p>
   <section id="boardBody" class="board-body"></section>
@@ -114,7 +159,7 @@
 
 <script src="focus_guard.js"></script>
 <script src="draft_guard.js"></script>
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
