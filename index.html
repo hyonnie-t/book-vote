@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 포털 로그인 세션 자동 첨부(history26 v83) -->
+<script src="https://hyonnie-t.github.io/history26/snippets/portal_auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올해의 역사책</title>
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="previewBar" class="preview-bar" hidden></div>
+
+<!-- 학생 화면 -->
+<main id="studentView" class="page" hidden>
+  <header class="head">
+    <div id="eyebrow" class="eyebrow"></div>
+    <h1 id="appTitle" class="title"></h1>
+    <p id="lead" class="lead"></p>
+  </header>
+
+  <!-- S0 시작 -->
+  <section id="s0" class="screen card" hidden>
+    <div class="field">
+      <label for="sid">학번</label>
+      <input id="sid" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예: 20512" data-no-draft>
+    </div>
+    <div class="field">
+      <label for="sname">이름</label>
+      <input id="sname" maxlength="20" autocomplete="off" data-no-draft>
+    </div>
+    <p id="startErr" class="err" role="alert"></p>
+    <button type="button" id="startBtn" class="btn primary">시작하기</button>
+  </section>
+
+  <!-- S1 책 고르기 -->
+  <section id="s1" class="screen" hidden>
+    <div class="card">
+      <h2 id="pickQ" class="q"></h2>
+      <p id="pickHow" class="how"></p>
+      <p id="mineMsg" class="how soft" role="status"></p>
+
+      <div id="mineGroup" class="group" hidden>
+        <h3 id="mineHead" class="group-head"></h3>
+        <div id="mineList" class="book-grid"></div>
+      </div>
+      <div id="listGroup" class="group" hidden>
+        <h3 id="listHead" class="group-head"></h3>
+        <div id="listList" class="book-grid"></div>
+      </div>
+      <div class="group">
+        <h3 id="typeHead" class="group-head"></h3>
+        <div class="type-row">
+          <input id="typeTitle" maxlength="60" autocomplete="off" aria-label="책 제목" data-draft="typeTitle">
+          <input id="typeAuthor" maxlength="40" autocomplete="off" aria-label="지은이" data-draft="typeAuthor">
+          <button type="button" id="typeUse" class="btn"></button>
+        </div>
+      </div>
+    </div>
+    <div class="pin" id="pickPin" hidden></div>
+    <p id="s1Err" class="err" role="alert"></p>
+    <div class="nav">
+      <button type="button" id="s1Next" class="btn primary">다음</button>
+    </div>
+  </section>
+
+  <!-- S2 추천 이유 -->
+  <section id="s2" class="screen" hidden>
+    <div class="pin" id="reasonPin"></div>
+    <div class="card">
+      <h2 id="reasonQ" class="q"></h2>
+      <div class="field">
+        <label for="q1" id="q1Label"></label>
+        <textarea id="q1" rows="3" maxlength="300" data-draft="q1"></textarea>
+      </div>
+      <div class="field">
+        <label for="q2" id="q2Label"></label>
+        <textarea id="q2" rows="3" maxlength="300" data-draft="q2"></textarea>
+      </div>
+    </div>
+    <p id="s2Err" class="err" role="alert"></p>
+    <div class="nav">
+      <button type="button" id="s2Prev" class="btn">이전</button>
+      <button type="button" id="submitBtn" class="btn primary"></button>
+    </div>
+  </section>
+
+  <!-- S3 끝 -->
+  <section id="s3" class="screen card done" hidden>
+    <h2 id="doneHead" class="q"></h2>
+    <div class="pin" id="donePin"></div>
+    <p id="doneLead" class="how"></p>
+    <button type="button" id="redoBtn" class="btn"></button>
+  </section>
+</main>
+
+<!-- 칠판 화면 (?board=1) -->
+<main id="boardView" class="board" hidden>
+  <header class="board-head">
+    <h1 class="title" id="boardTitle"></h1>
+    <div class="board-tools">
+      <button type="button" id="revealBtn" class="btn primary"></button>
+      <button type="button" id="boardRefresh" class="btn icon" aria-label="새로 불러오기">↻</button>
+    </div>
+  </header>
+  <nav id="banTabs" class="tabs" aria-label="반 고르기"></nav>
+  <p id="boardMeta" class="board-meta" role="status"></p>
+  <section id="boardBody" class="board-body"></section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="focus_guard.js"></script>
+<script src="draft_guard.js"></script>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
